@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRMS — Criminal Record Management System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== Landing / Home ===== -->
+    <section id="homeView" class="view visible">
+      <header class="topbar">
+        <div class="brand">CRMS</div>
+        <nav class="top-actions">
+          <button class="btn ghost" id="goLoginBtn">Login</button>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <div class="hero-left">
+          <h1>Criminal Record Management System</h1>
+          <p>A prototype demonstrating role-based criminal record handling — Admin, Police, and Public interfaces.</p>
+          <div class="cta">
+            <button class="btn primary" id="startBtn">Get Started</button>
+            <button class="btn" id="demoLoginBtn">Demo Login</button>
+          </div>
+          <!-- <ul class="features">
+            <li><i class="fa-solid fa-check"></i> Responsive admin dashboard</li>
+            <li><i class="fa-solid fa-check"></i> Add / Edit / Delete records</li>
+            <li><i class="fa-solid fa-check"></i> Search & filter</li>
+            <li><i class="fa-solid fa-check"></i> Wanted list & complaint form</li>
+          </ul> -->
+        </div>
+        <div class="hero-right">
+          <div class="card large">
+            <h3>Project Status</h3>
+            <p>Static front-end prototype. Uses localStorage for simple persistence.</p>
+            <div class="meta">
+              <div><strong>Technologies:</strong> HTML • CSS • Vanilla JS</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- <footer class="site-footer">
+        <div>Developed as an academic prototype • Use demo credentials to explore.</div>
+        <div>© CRMS</div>
+      </footer> -->
+    </section>
+
+    <!-- ===== Login View ===== -->
+    <section id="loginView" class="view">
+      <div class="login-wrap">
+        <div class="login-card">
+          <div class="login-head">
+            <h2>Sign In</h2>
+            <p>Use demo users: <strong>admin/admin123</strong>, <strong>officer/officer123</strong>, <strong>user/user123</strong></p>
+          </div>
+          <form id="loginForm" autocomplete="off">
+            <label>Username
+              <input id="username" required />
+            </label>
+            <label>Password
+              <input id="password" type="password" required />
+            </label>
+            <div class="login-actions">
+              <button type="submit" class="btn primary">Login</button>
+              <button type="button" id="backHome" class="btn ghost">Back</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== App Shell (Dashboards & Public) ===== -->
+    <section id="appShell" class="view">
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">CRMS</div>
+          <div class="role-badge" id="currentRoleBadge">Role</div>
+        </div>
+
+        <nav class="side-nav" id="sideNav">
+          <!-- Links injected by JS based on role -->
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="logoutBtn" class="btn ghost full">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main content area -->
+      <main id="mainContent">
+        <header class="app-header">
+          <div class="search-wrap">
+            <input id="globalSearch" placeholder="Search criminals by name, crime, or location..." />
+            <button id="clearSearch" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="header-actions">
+            <div id="welcomeTxt">Welcome</div>
+            <button id="addCriminalBtn" class="btn primary hide-on-public"><i class="fa-solid fa-user-plus"></i> Add</button>
+          </div>
+        </header>
+
+        <div id="viewsContainer">
+          <!-- Admin Dashboard -->
+          <section id="adminDashboard" class="dashboard role-view">
+            <div class="cards-row">
+              <div class="card stat">
+                <div class="stat-title">Total Criminals</div>
+                <div class="stat-value" id="statTotal">0</div>
+              </div>
+              <div class="card stat">
+                <div class="stat-title">Wanted</div>
+                <div class="stat-value" id="statWanted">0</div>
+              </div>
+              <div class="card stat">
+                <div class="stat-title">Assigned Cases</div>
+                <div class="stat-value" id="statAssigned">0</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Criminal Records</h3>
+                <div class="table-actions">
+                  <input id="tableFilter" placeholder="Filter by crime / status..." />
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table id="criminalTable" class="table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Age</th>
+                      <th>Crime</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th>Assigned Officer</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Police Dashboard -->
+          <section id="policeDashboard" class="dashboard role-view hidden">
+            <div class="card">
+              <div class="card-header">
+                <h3>Search Criminals</h3>
+                <div class="table-actions">
+                  <input id="policeSearch" placeholder="Search by name / crime / location" />
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table id="policeTable" class="table">
+                  <thead>
+                    <tr><th>ID</th><th>Name</th><th>Crime</th><th>Status</th><th>Assigned Officer</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Public View -->
+          <section id="publicView" class="dashboard role-view hidden">
+            <div class="card">
+              <div class="card-header">
+                <h3>Wanted Criminals</h3>
+                <p>Publically visible suspects flagged as <strong>"Wanted"</strong></p>
+              </div>
+
+              <div id="wantedGrid" class="grid-cards"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Submit Complaint</h3>
+              </div>
+              <form id="complaintForm" class="form-grid">
+                <label>Full Name<input id="complaintName" required /></label>
+                <label>Email<input id="complaintEmail" type="email" required /></label>
+                <label class="full">Complaint<textarea id="complaintText" required></textarea></label>
+                <div><button class="btn primary" type="submit">Submit Complaint</button></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- View: Criminal Details Modal is created separately -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ===== Add / Edit Modal ===== -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modalTitle">Add Criminal</h3>
+          <button id="closeModal" class="btn ghost"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <form id="criminalForm" class="form-grid">
+          <input id="criminalId" type="hidden" />
+          <label>Name<input id="criminalName" required /></label>
+          <label>Age<input id="criminalAge" type="number" required min="1" /></label>
+          <label>Crime<input id="criminalCrime" required /></label>
+          <label>Location<input id="criminalLocation" required /></label>
+          <label>Status
+            <select id="criminalStatus" required>
+              <option value="Arrested">Arrested</option>
+              <option value="Wanted">Wanted</option>
+              <option value="Under Investigation">Under Investigation</option>
+              <option value="Released">Released</option>
+            </select>
+          </label>
+          <label>Assigned Officer<input id="criminalOfficer" placeholder="Officer name (optional)" /></label>
+          <label class="full">Notes<textarea id="criminalNotes"></textarea></label>
+
+          <div class="modal-actions full">
+            <button type="submit" class="btn primary">Save</button>
+            <button type="button" id="modalCancel" class="btn ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== Delete Confirm ===== -->
+    <div id="confirmOverlay" class="modal-overlay hidden">
+      <div class="modal-card small">
+        <div class="modal-head">
+          <h3>Confirm Delete</h3>
+        </div>
+        <div class="content">
+          <p>Are you sure you want to delete this record?</p>
+          <div class="modal-actions">
+            <button id="confirmYes" class="btn primary">Yes, Delete</button>
+            <button id="confirmNo" class="btn ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small toast -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
